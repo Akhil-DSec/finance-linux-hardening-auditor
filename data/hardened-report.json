@@ -1,0 +1,317 @@
+{
+  "host": "hardened",
+  "started_at": "2026-12-09T20:06:05.412810+00:00",
+  "summary": {
+    "total": 27,
+    "passed": 27,
+    "failed": 0,
+    "skipped": 0,
+    "failures_by_severity": {
+      "Critical": 0,
+      "High": 0,
+      "Medium": 0,
+      "Low": 0,
+      "Info": 0
+    },
+    "failures_by_pci_requirement": {}
+  },
+  "findings": [
+    {
+      "check_id": "SSH-01",
+      "title": "SSH root login disabled",
+      "severity": "High",
+      "pci_requirement": "Req 2.2.1",
+      "cis_control": "CIS 5.2.10",
+      "status": "PASS",
+      "evidence": "PermitRootLogin no",
+      "remediation": "Set 'PermitRootLogin no' in /etc/ssh/sshd_config and restart sshd.",
+      "host": "hardened"
+    },
+    {
+      "check_id": "SSH-02",
+      "title": "SSH password authentication disabled",
+      "severity": "Medium",
+      "pci_requirement": "Req 8.3.2",
+      "cis_control": "CIS 5.2.4",
+      "status": "PASS",
+      "evidence": "PasswordAuthentication no",
+      "remediation": "Set 'PasswordAuthentication no' and use SSH key authentication only.",
+      "host": "hardened"
+    },
+    {
+      "check_id": "SSH-03",
+      "title": "SSH Protocol 2 only",
+      "severity": "Medium",
+      "pci_requirement": "Req 2.2.1",
+      "cis_control": "CIS 5.2.2",
+      "status": "PASS",
+      "evidence": "Protocol 2",
+      "remediation": "Set 'Protocol 2' in /etc/ssh/sshd_config; Protocol 1 is insecure.",
+      "host": "hardened"
+    },
+    {
+      "check_id": "SSH-04",
+      "title": "SSH MaxAuthTries limited to 4 or fewer",
+      "severity": "Low",
+      "pci_requirement": "Req 8.3.6",
+      "cis_control": "CIS 5.2.5",
+      "status": "PASS",
+      "evidence": "MaxAuthTries 3",
+      "remediation": "Set 'MaxAuthTries 4' (or lower) in /etc/ssh/sshd_config.",
+      "host": "hardened"
+    },
+    {
+      "check_id": "PAM-01",
+      "title": "Password minimum length of 12 or more",
+      "severity": "Medium",
+      "pci_requirement": "Req 8.3.6",
+      "cis_control": "CIS 5.3.1",
+      "status": "PASS",
+      "evidence": "pam_pwquality minlen=14",
+      "remediation": "Set minlen=12 (or higher) in pam_pwquality.so options in /etc/pam.d/common-password.",
+      "host": "hardened"
+    },
+    {
+      "check_id": "PAM-02",
+      "title": "Password history enforced (remember 5 or more)",
+      "severity": "Low",
+      "pci_requirement": "Req 8.3.5",
+      "cis_control": "CIS 5.3.2",
+      "status": "PASS",
+      "evidence": "pam_unix remember=5",
+      "remediation": "Add remember=5 (or higher) to pam_unix.so in /etc/pam.d/common-password.",
+      "host": "hardened"
+    },
+    {
+      "check_id": "PAM-03",
+      "title": "Account lockout after repeated failures (pam_faillock)",
+      "severity": "Medium",
+      "pci_requirement": "Req 8.3.4",
+      "cis_control": "CIS 5.3.3",
+      "status": "PASS",
+      "evidence": "pam_faillock deny=5 unlock_time=900",
+      "remediation": "Configure pam_faillock.so with deny=5 and unlock_time=900 in /etc/pam.d/common-auth.",
+      "host": "hardened"
+    },
+    {
+      "check_id": "FW-01",
+      "title": "Host firewall active with default-deny policy",
+      "severity": "High",
+      "pci_requirement": "Req 1.2.1",
+      "cis_control": "CIS 3.5.1",
+      "status": "PASS",
+      "evidence": "Firewall active, default-deny, 2 allow rule(s)",
+      "remediation": "Enable the host firewall (ufw/iptables/nftables) with a default-deny inbound policy and allow only required services.",
+      "host": "hardened"
+    },
+    {
+      "check_id": "WW-01",
+      "title": "No world-writable files in sensitive paths",
+      "severity": "Medium",
+      "pci_requirement": "Req 2.2.1",
+      "cis_control": "CIS 6.1.2",
+      "status": "PASS",
+      "evidence": "No world-writable files found under fixtures/hardened/scan",
+      "remediation": "Remove world-writable permission (chmod o-w) or delete unexpected world-writable files under /etc and other sensitive paths.",
+      "host": "hardened"
+    },
+    {
+      "check_id": "PERM-01",
+      "title": "Sensitive file permissions are restrictive",
+      "severity": "High",
+      "pci_requirement": "Req 3.3.1",
+      "cis_control": "CIS 6.1.2",
+      "status": "PASS",
+      "evidence": "etc/shadow mode 0o640",
+      "remediation": "Set /etc/shadow to 640, /etc/passwd to 644, SSH host private keys to 600, and /etc/sudoers to 440, owned by root.",
+      "host": "hardened"
+    },
+    {
+      "check_id": "PERM-01",
+      "title": "Sensitive file permissions are restrictive",
+      "severity": "High",
+      "pci_requirement": "Req 3.3.1",
+      "cis_control": "CIS 6.1.2",
+      "status": "PASS",
+      "evidence": "etc/passwd mode 0o644",
+      "remediation": "Set /etc/shadow to 640, /etc/passwd to 644, SSH host private keys to 600, and /etc/sudoers to 440, owned by root.",
+      "host": "hardened"
+    },
+    {
+      "check_id": "PERM-01",
+      "title": "Sensitive file permissions are restrictive",
+      "severity": "High",
+      "pci_requirement": "Req 3.3.1",
+      "cis_control": "CIS 6.1.2",
+      "status": "PASS",
+      "evidence": "etc/ssh/ssh_host_rsa_key mode 0o600",
+      "remediation": "Set /etc/shadow to 640, /etc/passwd to 644, SSH host private keys to 600, and /etc/sudoers to 440, owned by root.",
+      "host": "hardened"
+    },
+    {
+      "check_id": "PERM-01",
+      "title": "Sensitive file permissions are restrictive",
+      "severity": "High",
+      "pci_requirement": "Req 3.3.1",
+      "cis_control": "CIS 6.1.2",
+      "status": "PASS",
+      "evidence": "etc/sudoers mode 0o440",
+      "remediation": "Set /etc/shadow to 640, /etc/passwd to 644, SSH host private keys to 600, and /etc/sudoers to 440, owned by root.",
+      "host": "hardened"
+    },
+    {
+      "check_id": "SYS-01",
+      "title": "Kernel network hardening (sysctl) applied",
+      "severity": "Medium",
+      "pci_requirement": "Req 2.2.1",
+      "cis_control": "CIS 3.2.1",
+      "status": "PASS",
+      "evidence": "net.ipv4.ip_forward=0",
+      "remediation": "Set the expected sysctl values in /etc/sysctl.conf and apply with 'sysctl -p' (e.g. net.ipv4.ip_forward=0, net.ipv4.tcp_syncookies=1).",
+      "host": "hardened"
+    },
+    {
+      "check_id": "SYS-01",
+      "title": "Kernel network hardening (sysctl) applied",
+      "severity": "Medium",
+      "pci_requirement": "Req 2.2.1",
+      "cis_control": "CIS 3.2.1",
+      "status": "PASS",
+      "evidence": "net.ipv4.conf.all.send_redirects=0",
+      "remediation": "Set the expected sysctl values in /etc/sysctl.conf and apply with 'sysctl -p' (e.g. net.ipv4.ip_forward=0, net.ipv4.tcp_syncookies=1).",
+      "host": "hardened"
+    },
+    {
+      "check_id": "SYS-01",
+      "title": "Kernel network hardening (sysctl) applied",
+      "severity": "Medium",
+      "pci_requirement": "Req 2.2.1",
+      "cis_control": "CIS 3.2.1",
+      "status": "PASS",
+      "evidence": "net.ipv4.conf.default.send_redirects=0",
+      "remediation": "Set the expected sysctl values in /etc/sysctl.conf and apply with 'sysctl -p' (e.g. net.ipv4.ip_forward=0, net.ipv4.tcp_syncookies=1).",
+      "host": "hardened"
+    },
+    {
+      "check_id": "SYS-01",
+      "title": "Kernel network hardening (sysctl) applied",
+      "severity": "Medium",
+      "pci_requirement": "Req 2.2.1",
+      "cis_control": "CIS 3.2.1",
+      "status": "PASS",
+      "evidence": "net.ipv4.conf.all.accept_redirects=0",
+      "remediation": "Set the expected sysctl values in /etc/sysctl.conf and apply with 'sysctl -p' (e.g. net.ipv4.ip_forward=0, net.ipv4.tcp_syncookies=1).",
+      "host": "hardened"
+    },
+    {
+      "check_id": "SYS-01",
+      "title": "Kernel network hardening (sysctl) applied",
+      "severity": "Medium",
+      "pci_requirement": "Req 2.2.1",
+      "cis_control": "CIS 3.2.1",
+      "status": "PASS",
+      "evidence": "net.ipv4.conf.default.accept_redirects=0",
+      "remediation": "Set the expected sysctl values in /etc/sysctl.conf and apply with 'sysctl -p' (e.g. net.ipv4.ip_forward=0, net.ipv4.tcp_syncookies=1).",
+      "host": "hardened"
+    },
+    {
+      "check_id": "SYS-01",
+      "title": "Kernel network hardening (sysctl) applied",
+      "severity": "Medium",
+      "pci_requirement": "Req 2.2.1",
+      "cis_control": "CIS 3.2.1",
+      "status": "PASS",
+      "evidence": "net.ipv4.conf.all.accept_source_route=0",
+      "remediation": "Set the expected sysctl values in /etc/sysctl.conf and apply with 'sysctl -p' (e.g. net.ipv4.ip_forward=0, net.ipv4.tcp_syncookies=1).",
+      "host": "hardened"
+    },
+    {
+      "check_id": "SYS-01",
+      "title": "Kernel network hardening (sysctl) applied",
+      "severity": "Medium",
+      "pci_requirement": "Req 2.2.1",
+      "cis_control": "CIS 3.2.1",
+      "status": "PASS",
+      "evidence": "net.ipv4.conf.all.rp_filter=1",
+      "remediation": "Set the expected sysctl values in /etc/sysctl.conf and apply with 'sysctl -p' (e.g. net.ipv4.ip_forward=0, net.ipv4.tcp_syncookies=1).",
+      "host": "hardened"
+    },
+    {
+      "check_id": "SYS-01",
+      "title": "Kernel network hardening (sysctl) applied",
+      "severity": "Medium",
+      "pci_requirement": "Req 2.2.1",
+      "cis_control": "CIS 3.2.1",
+      "status": "PASS",
+      "evidence": "net.ipv4.conf.all.log_martians=1",
+      "remediation": "Set the expected sysctl values in /etc/sysctl.conf and apply with 'sysctl -p' (e.g. net.ipv4.ip_forward=0, net.ipv4.tcp_syncookies=1).",
+      "host": "hardened"
+    },
+    {
+      "check_id": "SYS-01",
+      "title": "Kernel network hardening (sysctl) applied",
+      "severity": "Medium",
+      "pci_requirement": "Req 2.2.1",
+      "cis_control": "CIS 3.2.1",
+      "status": "PASS",
+      "evidence": "net.ipv4.tcp_syncookies=1",
+      "remediation": "Set the expected sysctl values in /etc/sysctl.conf and apply with 'sysctl -p' (e.g. net.ipv4.ip_forward=0, net.ipv4.tcp_syncookies=1).",
+      "host": "hardened"
+    },
+    {
+      "check_id": "SUDO-01",
+      "title": "No NOPASSWD entries in sudoers",
+      "severity": "High",
+      "pci_requirement": "Req 7.2.1",
+      "cis_control": "CIS 5.1.2",
+      "status": "PASS",
+      "evidence": "No NOPASSWD entries in sudoers",
+      "remediation": "Remove NOPASSWD from /etc/sudoers and /etc/sudoers.d/*; require password authentication for privilege escalation.",
+      "host": "hardened"
+    },
+    {
+      "check_id": "SUDO-02",
+      "title": "No non-admin user granted unrestricted sudo (ALL)",
+      "severity": "High",
+      "pci_requirement": "Req 7.2.1",
+      "cis_control": "CIS 5.1.2",
+      "status": "PASS",
+      "evidence": "No non-admin user granted unrestricted sudo ALL",
+      "remediation": "Restrict sudo to named admin accounts/groups and least-privilege commands; remove broad ALL=(ALL) grants for service or application users.",
+      "host": "hardened"
+    },
+    {
+      "check_id": "AUTH-01",
+      "title": "No brute-force pattern in authentication logs",
+      "severity": "High",
+      "pci_requirement": "Req 10.2.4",
+      "cis_control": "CIS 5.4.1",
+      "status": "PASS",
+      "evidence": "3 failed login(s) in log, none above threshold of 10 per source",
+      "remediation": "Investigate the source IP, block it at the firewall, review affected accounts, and confirm account lockout (pam_faillock) is active.",
+      "host": "hardened"
+    },
+    {
+      "check_id": "AUTH-02",
+      "title": "No successful login from a brute-forcing source",
+      "severity": "Critical",
+      "pci_requirement": "Req 10.2.5",
+      "cis_control": "CIS 5.4.1",
+      "status": "PASS",
+      "evidence": "No successful login from a brute-forcing source",
+      "remediation": "Treat as a suspected compromise: isolate the host, force credential rotation for the affected account, and review the full audit trail.",
+      "host": "hardened"
+    },
+    {
+      "check_id": "SVC-01",
+      "title": "No unexpected network services listening",
+      "severity": "Medium",
+      "pci_requirement": "Req 1.2.1",
+      "cis_control": "CIS 2.2.1",
+      "status": "PASS",
+      "evidence": "Listening services on ports: 22, 443; no unexpected services",
+      "remediation": "Stop and disable unneeded services (e.g. telnet, FTP, database listeners exposed on 0.0.0.0) and remove the packages if unused.",
+      "host": "hardened"
+    }
+  ]
+}

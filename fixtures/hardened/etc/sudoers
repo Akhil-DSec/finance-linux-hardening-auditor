@@ -1,0 +1,4 @@
+# Hardened sudoers (synthetic fixture)
+Defaults env_reset
+root ALL=(ALL:ALL) ALL
+%sudo ALL=(ALL:ALL) ALL

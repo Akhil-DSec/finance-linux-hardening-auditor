@@ -1,0 +1,9 @@
+# Misconfigured SSH configuration (synthetic fixture)
+Port 22
+Protocol 2
+PermitRootLogin yes
+PasswordAuthentication yes
+PubkeyAuthentication yes
+PermitEmptyPasswords yes
+MaxAuthTries 6
+X11Forwarding yes

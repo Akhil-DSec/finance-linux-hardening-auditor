@@ -1,0 +1,6 @@
+[
+  {"port": 21, "service": "ftp", "address": "0.0.0.0"},
+  {"port": 22, "service": "ssh", "address": "0.0.0.0"},
+  {"port": 23, "service": "telnet", "address": "0.0.0.0"},
+  {"port": 3306, "service": "mysql", "address": "0.0.0.0"}
+]

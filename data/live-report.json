@@ -1,0 +1,278 @@
+{
+  "host": "live-vm",
+  "started_at": "2026-12-09T20:06:06.353610+00:00",
+  "summary": {
+    "total": 23,
+    "passed": 7,
+    "failed": 12,
+    "skipped": 4,
+    "failures_by_severity": {
+      "Critical": 0,
+      "High": 0,
+      "Medium": 11,
+      "Low": 1,
+      "Info": 0
+    },
+    "failures_by_pci_requirement": {
+      "Req 2.2.1": 9,
+      "Req 8.3.4": 1,
+      "Req 8.3.5": 1,
+      "Req 8.3.6": 1
+    }
+  },
+  "findings": [
+    {
+      "check_id": "SSH-01",
+      "title": "SSH root login disabled",
+      "severity": "High",
+      "pci_requirement": "Req 2.2.1",
+      "cis_control": "CIS 5.2.10",
+      "status": "SKIP",
+      "evidence": "sshd_config not found",
+      "remediation": "Set 'PermitRootLogin no' in /etc/ssh/sshd_config and restart sshd.",
+      "host": "live-vm"
+    },
+    {
+      "check_id": "PAM-01",
+      "title": "Password minimum length of 12 or more",
+      "severity": "Medium",
+      "pci_requirement": "Req 8.3.6",
+      "cis_control": "CIS 5.3.1",
+      "status": "FAIL",
+      "evidence": "pam_pwquality minlen is 'not set'; expected 12 or more",
+      "remediation": "Set minlen=12 (or higher) in pam_pwquality.so options in /etc/pam.d/common-password.",
+      "host": "live-vm"
+    },
+    {
+      "check_id": "PAM-02",
+      "title": "Password history enforced (remember 5 or more)",
+      "severity": "Low",
+      "pci_requirement": "Req 8.3.5",
+      "cis_control": "CIS 5.3.2",
+      "status": "FAIL",
+      "evidence": "pam_unix remember is 'not set'; expected 5 or more",
+      "remediation": "Add remember=5 (or higher) to pam_unix.so in /etc/pam.d/common-password.",
+      "host": "live-vm"
+    },
+    {
+      "check_id": "PAM-03",
+      "title": "Account lockout after repeated failures (pam_faillock)",
+      "severity": "Medium",
+      "pci_requirement": "Req 8.3.4",
+      "cis_control": "CIS 5.3.3",
+      "status": "FAIL",
+      "evidence": "pam_faillock not configured in common-auth; no account lockout after repeated failures",
+      "remediation": "Configure pam_faillock.so with deny=5 and unlock_time=900 in /etc/pam.d/common-auth.",
+      "host": "live-vm"
+    },
+    {
+      "check_id": "FW-01",
+      "title": "Host firewall active with default-deny policy",
+      "severity": "High",
+      "pci_requirement": "Req 1.2.1",
+      "cis_control": "CIS 3.5.1",
+      "status": "SKIP",
+      "evidence": "No readable firewall state (ufw/iptables unavailable or not permitted)",
+      "remediation": "Enable the host firewall (ufw/iptables/nftables) with a default-deny inbound policy and allow only required services.",
+      "host": "live-vm"
+    },
+    {
+      "check_id": "WW-01",
+      "title": "No world-writable files in sensitive paths",
+      "severity": "Medium",
+      "pci_requirement": "Req 2.2.1",
+      "cis_control": "CIS 6.1.2",
+      "status": "PASS",
+      "evidence": "No world-writable files found under /etc",
+      "remediation": "Remove world-writable permission (chmod o-w) or delete unexpected world-writable files under /etc and other sensitive paths.",
+      "host": "live-vm"
+    },
+    {
+      "check_id": "PERM-01",
+      "title": "Sensitive file permissions are restrictive",
+      "severity": "High",
+      "pci_requirement": "Req 3.3.1",
+      "cis_control": "CIS 6.1.2",
+      "status": "PASS",
+      "evidence": "etc/shadow mode 0o640",
+      "remediation": "Set /etc/shadow to 640, /etc/passwd to 644, SSH host private keys to 600, and /etc/sudoers to 440, owned by root.",
+      "host": "live-vm"
+    },
+    {
+      "check_id": "PERM-01",
+      "title": "Sensitive file permissions are restrictive",
+      "severity": "High",
+      "pci_requirement": "Req 3.3.1",
+      "cis_control": "CIS 6.1.2",
+      "status": "PASS",
+      "evidence": "etc/passwd mode 0o644",
+      "remediation": "Set /etc/shadow to 640, /etc/passwd to 644, SSH host private keys to 600, and /etc/sudoers to 440, owned by root.",
+      "host": "live-vm"
+    },
+    {
+      "check_id": "PERM-01",
+      "title": "Sensitive file permissions are restrictive",
+      "severity": "High",
+      "pci_requirement": "Req 3.3.1",
+      "cis_control": "CIS 6.1.2",
+      "status": "SKIP",
+      "evidence": "etc/ssh/ssh_host_rsa_key not present in scan tree",
+      "remediation": "Set /etc/shadow to 640, /etc/passwd to 644, SSH host private keys to 600, and /etc/sudoers to 440, owned by root.",
+      "host": "live-vm"
+    },
+    {
+      "check_id": "PERM-01",
+      "title": "Sensitive file permissions are restrictive",
+      "severity": "High",
+      "pci_requirement": "Req 3.3.1",
+      "cis_control": "CIS 6.1.2",
+      "status": "PASS",
+      "evidence": "etc/sudoers mode 0o440",
+      "remediation": "Set /etc/shadow to 640, /etc/passwd to 644, SSH host private keys to 600, and /etc/sudoers to 440, owned by root.",
+      "host": "live-vm"
+    },
+    {
+      "check_id": "SYS-01",
+      "title": "Kernel network hardening (sysctl) applied",
+      "severity": "Medium",
+      "pci_requirement": "Req 2.2.1",
+      "cis_control": "CIS 3.2.1",
+      "status": "FAIL",
+      "evidence": "net.ipv4.ip_forward is 'not set'; expected 0",
+      "remediation": "Set the expected sysctl values in /etc/sysctl.conf and apply with 'sysctl -p' (e.g. net.ipv4.ip_forward=0, net.ipv4.tcp_syncookies=1).",
+      "host": "live-vm"
+    },
+    {
+      "check_id": "SYS-01",
+      "title": "Kernel network hardening (sysctl) applied",
+      "severity": "Medium",
+      "pci_requirement": "Req 2.2.1",
+      "cis_control": "CIS 3.2.1",
+      "status": "FAIL",
+      "evidence": "net.ipv4.conf.all.send_redirects is 'not set'; expected 0",
+      "remediation": "Set the expected sysctl values in /etc/sysctl.conf and apply with 'sysctl -p' (e.g. net.ipv4.ip_forward=0, net.ipv4.tcp_syncookies=1).",
+      "host": "live-vm"
+    },
+    {
+      "check_id": "SYS-01",
+      "title": "Kernel network hardening (sysctl) applied",
+      "severity": "Medium",
+      "pci_requirement": "Req 2.2.1",
+      "cis_control": "CIS 3.2.1",
+      "status": "FAIL",
+      "evidence": "net.ipv4.conf.default.send_redirects is 'not set'; expected 0",
+      "remediation": "Set the expected sysctl values in /etc/sysctl.conf and apply with 'sysctl -p' (e.g. net.ipv4.ip_forward=0, net.ipv4.tcp_syncookies=1).",
+      "host": "live-vm"
+    },
+    {
+      "check_id": "SYS-01",
+      "title": "Kernel network hardening (sysctl) applied",
+      "severity": "Medium",
+      "pci_requirement": "Req 2.2.1",
+      "cis_control": "CIS 3.2.1",
+      "status": "FAIL",
+      "evidence": "net.ipv4.conf.all.accept_redirects is 'not set'; expected 0",
+      "remediation": "Set the expected sysctl values in /etc/sysctl.conf and apply with 'sysctl -p' (e.g. net.ipv4.ip_forward=0, net.ipv4.tcp_syncookies=1).",
+      "host": "live-vm"
+    },
+    {
+      "check_id": "SYS-01",
+      "title": "Kernel network hardening (sysctl) applied",
+      "severity": "Medium",
+      "pci_requirement": "Req 2.2.1",
+      "cis_control": "CIS 3.2.1",
+      "status": "FAIL",
+      "evidence": "net.ipv4.conf.default.accept_redirects is 'not set'; expected 0",
+      "remediation": "Set the expected sysctl values in /etc/sysctl.conf and apply with 'sysctl -p' (e.g. net.ipv4.ip_forward=0, net.ipv4.tcp_syncookies=1).",
+      "host": "live-vm"
+    },
+    {
+      "check_id": "SYS-01",
+      "title": "Kernel network hardening (sysctl) applied",
+      "severity": "Medium",
+      "pci_requirement": "Req 2.2.1",
+      "cis_control": "CIS 3.2.1",
+      "status": "FAIL",
+      "evidence": "net.ipv4.conf.all.accept_source_route is 'not set'; expected 0",
+      "remediation": "Set the expected sysctl values in /etc/sysctl.conf and apply with 'sysctl -p' (e.g. net.ipv4.ip_forward=0, net.ipv4.tcp_syncookies=1).",
+      "host": "live-vm"
+    },
+    {
+      "check_id": "SYS-01",
+      "title": "Kernel network hardening (sysctl) applied",
+      "severity": "Medium",
+      "pci_requirement": "Req 2.2.1",
+      "cis_control": "CIS 3.2.1",
+      "status": "FAIL",
+      "evidence": "net.ipv4.conf.all.rp_filter is 'not set'; expected 1",
+      "remediation": "Set the expected sysctl values in /etc/sysctl.conf and apply with 'sysctl -p' (e.g. net.ipv4.ip_forward=0, net.ipv4.tcp_syncookies=1).",
+      "host": "live-vm"
+    },
+    {
+      "check_id": "SYS-01",
+      "title": "Kernel network hardening (sysctl) applied",
+      "severity": "Medium",
+      "pci_requirement": "Req 2.2.1",
+      "cis_control": "CIS 3.2.1",
+      "status": "FAIL",
+      "evidence": "net.ipv4.conf.all.log_martians is 'not set'; expected 1",
+      "remediation": "Set the expected sysctl values in /etc/sysctl.conf and apply with 'sysctl -p' (e.g. net.ipv4.ip_forward=0, net.ipv4.tcp_syncookies=1).",
+      "host": "live-vm"
+    },
+    {
+      "check_id": "SYS-01",
+      "title": "Kernel network hardening (sysctl) applied",
+      "severity": "Medium",
+      "pci_requirement": "Req 2.2.1",
+      "cis_control": "CIS 3.2.1",
+      "status": "FAIL",
+      "evidence": "net.ipv4.tcp_syncookies is 'not set'; expected 1",
+      "remediation": "Set the expected sysctl values in /etc/sysctl.conf and apply with 'sysctl -p' (e.g. net.ipv4.ip_forward=0, net.ipv4.tcp_syncookies=1).",
+      "host": "live-vm"
+    },
+    {
+      "check_id": "SUDO-01",
+      "title": "No NOPASSWD entries in sudoers",
+      "severity": "High",
+      "pci_requirement": "Req 7.2.1",
+      "cis_control": "CIS 5.1.2",
+      "status": "PASS",
+      "evidence": "No NOPASSWD entries in sudoers",
+      "remediation": "Remove NOPASSWD from /etc/sudoers and /etc/sudoers.d/*; require password authentication for privilege escalation.",
+      "host": "live-vm"
+    },
+    {
+      "check_id": "SUDO-02",
+      "title": "No non-admin user granted unrestricted sudo (ALL)",
+      "severity": "High",
+      "pci_requirement": "Req 7.2.1",
+      "cis_control": "CIS 5.1.2",
+      "status": "PASS",
+      "evidence": "No non-admin user granted unrestricted sudo ALL",
+      "remediation": "Restrict sudo to named admin accounts/groups and least-privilege commands; remove broad ALL=(ALL) grants for service or application users.",
+      "host": "live-vm"
+    },
+    {
+      "check_id": "AUTH-01",
+      "title": "No brute-force pattern in authentication logs",
+      "severity": "High",
+      "pci_requirement": "Req 10.2.4",
+      "cis_control": "CIS 5.4.1",
+      "status": "SKIP",
+      "evidence": "auth.log not found",
+      "remediation": "Investigate the source IP, block it at the firewall, review affected accounts, and confirm account lockout (pam_faillock) is active.",
+      "host": "live-vm"
+    },
+    {
+      "check_id": "SVC-01",
+      "title": "No unexpected network services listening",
+      "severity": "Medium",
+      "pci_requirement": "Req 1.2.1",
+      "cis_control": "CIS 2.2.1",
+      "status": "PASS",
+      "evidence": "Listening services on ports: none; no unexpected services",
+      "remediation": "Stop and disable unneeded services (e.g. telnet, FTP, database listeners exposed on 0.0.0.0) and remove the packages if unused.",
+      "host": "live-vm"
+    }
+  ]
+}

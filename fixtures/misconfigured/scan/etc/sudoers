@@ -1,0 +1,6 @@
+# Misconfigured sudoers (synthetic fixture)
+Defaults env_reset
+root ALL=(ALL:ALL) ALL
+%sudo ALL=(ALL:ALL) ALL
+deploy ALL=(ALL) NOPASSWD: ALL
+backup ALL=(ALL) NOPASSWD: /usr/bin/rsync
